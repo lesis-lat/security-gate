@@ -14,11 +14,44 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
-  bunkai:
+  # Pull requests carry untrusted content (the cpanfile included), so they
+  # only get a read-only scan: no write scopes, no secrets, no github-token
+  # handed to the action and no credentials persisted in .git/config.
+  scan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run Bunkai scan
+        # main with "read cpanfile as data instead of executing it" (8cfd3dc);
+        # move to the 0.10.0 release SHA once it is published.
+        uses: lesis-lat/bunkai@ab1655d3a57632460f2ea097ae637f3074eeb956
+        with:
+          project-path: .
+          mode: scan
+          sarif-output: bunkai-results.sarif
+
+      - name: Upload SARIF
+        if: ${{ !cancelled() && hashFiles('bunkai-results.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: bunkai-results.sarif
+          category: bunkai-sca
+
+  # Trusted events only (reviewed code on main, schedule, manual dispatch):
+  # this job may push bunkai/* branches and open pull requests.
+  orchestrate:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -29,16 +62,19 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run Bunkai orchestrated flow
-        uses: lesis-lat/bunkai@0.9.3
+        # main with "read cpanfile as data instead of executing it" (8cfd3dc);
+        # move to the 0.10.0 release SHA once it is published.
+        uses: lesis-lat/bunkai@ab1655d3a57632460f2ea097ae637f3074eeb956
         with:
           project-path: .
           mode: orchestrate
           sarif-output: bunkai-results.sarif
           github-token: ${{ secrets.BUNKAI_GITHUB_TOKEN || github.token }}
-          create-prs: ${{ github.event_name != 'pull_request' }}
-          close-resolved-prs: ${{ github.event_name != 'pull_request' }}
+          create-prs: true
+          close-resolved-prs: true
 
       - name: Upload SARIF
+        if: ${{ !cancelled() && hashFiles('bunkai-results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: bunkai-results.sarif

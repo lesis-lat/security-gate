@@ -34,7 +34,7 @@ runs:
         GITHUB_TOKEN: ${{ secrets.TOKEN }}
 
       run: |
-        docker run ghcr.io/instriq/security-gate/security-gate:latest \
+        docker run ghcr.io/lesis-lat/security-gate/security-gate:latest \
           -t $GITHUB_TOKEN \
           -r ${{ github.repository }} \
           --critical $MAX_CRITICAL \

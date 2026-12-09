@@ -5,12 +5,12 @@
     <a href="/LICENSE.md">
       <img src="https://img.shields.io/badge/license-MIT-blue.svg">
     </a>
-     <a href="https://github.com/instriq/security-gate/releases">
+     <a href="https://github.com/lesis-lat/security-gate/releases">
       <img src="https://img.shields.io/badge/version-0.1.1-blue.svg">
     </a>
-    <img src="https://github.com/instriq/security-gate/actions/workflows/linter.yml/badge.svg">
-    <img src="https://github.com/instriq/security-gate/actions/workflows/zarn.yml/badge.svg">
-    <img src="https://github.com/instriq/security-gate/actions/workflows/security-gate.yml/badge.svg">
+    <img src="https://github.com/lesis-lat/security-gate/actions/workflows/linter.yml/badge.svg">
+    <img src="https://github.com/lesis-lat/security-gate/actions/workflows/zarn.yml/badge.svg">
+    <img src="https://github.com/lesis-lat/security-gate/actions/workflows/security-gate.yml/badge.svg">
     <img src="https://img.shields.io/badge/coverage-96.9%25-brightgreen.svg">
   </p>
 </p>
@@ -58,11 +58,11 @@ jobs:
       uses: actions/checkout@v4
 
     - name: Pull Docker image from GitHub Container Registry
-      run: docker pull ghcr.io/instriq/security-gate/security-gate:latest
+      run: docker pull ghcr.io/lesis-lat/security-gate/security-gate:latest
 
     - name: Verify security alerts from dependabot
       run: |
-        docker run ghcr.io/instriq/security-gate/security-gate:latest \
+        docker run ghcr.io/lesis-lat/security-gate/security-gate:latest \
         -t $GITHUB_TOKEN \
         -r ${{ github.repository }} \
         --critical $MAX_CRITICAL \
@@ -80,7 +80,7 @@ jobs:
 
 ```bash
 # Download
-$ git clone https://github.com/instriq/security-gate && cd security-gate
+$ git clone https://github.com/lesis-lat/security-gate && cd security-gate
     
 # Install libs dependencies
 $ cpanm --installdeps .
@@ -123,7 +123,7 @@ $ docker run -ti --rm security-gate -t <GITHUB_TOKEN> \
 
 ### Contribution
 
-Your contributions and suggestions are heartily ♥ welcome. [See here the contribution guidelines.](/.github/CONTRIBUTING.md) Please, report bugs via [issues page](https://github.com/instriq/security-gate/issues) and for security issues, see here the [security policy.](/SECURITY.md) (✿ ◕‿◕)
+Your contributions and suggestions are heartily ♥ welcome. [See here the contribution guidelines.](/.github/CONTRIBUTING.md) Please, report bugs via [issues page](https://github.com/lesis-lat/security-gate/issues) and for security issues, see here the [security policy.](/SECURITY.md) (✿ ◕‿◕)
 
 ---
 

@@ -10,12 +10,22 @@ on:
       - main
       - develop
 
+permissions:
+  contents: read
+
 jobs:
   critic:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - name: Run Perl::Critic
-      uses: natanlao/perl-critic-action@v1.1
       with:
-        files: critic
+        persist-credentials: false
+    - name: Install Perl::Critic
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y cpanminus
+        sudo cpanm --notest Perl::Critic@1.156
+    - name: Run Perl::Critic
+      # Same gate as the former natanlao/perl-critic-action: severity 5 over
+      # every Perl file, honouring the policy settings in .perlcriticrc.
+      run: perlcritic --severity 5 .

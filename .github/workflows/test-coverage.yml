@@ -10,6 +10,9 @@ on:
         description: "Coverage badge URL"
         value: ${{ jobs.coverage.outputs.coverage_badge_url }}
 
+permissions:
+  contents: read
+
 jobs:
   coverage:
     runs-on: ubuntu-latest
@@ -26,6 +29,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install modules
         run: cpanm -n --installdeps .

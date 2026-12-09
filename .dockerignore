@@ -1,0 +1,33 @@
+# Build context allow-list hygiene for the published GHCR image.
+# .git must never reach the image: actions/checkout persists the job's
+# GITHUB_TOKEN in .git/config, and the image is publicly pullable.
+.git
+.gitignore
+.gitattributes
+.github
+
+# Local tooling, dependencies and test artefacts
+local
+cover_db
+tests
+docs
+.perlcriticrc
+.perltidyrc
+.editorconfig
+*.swp
+*~
+
+# Credentials that must never be baked into a layer
+.env
+.env.*
+.netrc
+.npmrc
+.pgpass
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ecdsa*
+id_ed25519*
+git-credentials*
