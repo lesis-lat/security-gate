@@ -35,7 +35,7 @@ jobs:
       - name: Run Bunkai scan
         # main with "read cpanfile as data instead of executing it" (8cfd3dc);
         # move to the 0.10.0 release SHA once it is published.
-        uses: lesis-lat/bunkai@ab1655d3a57632460f2ea097ae637f3074eeb956
+        uses: lesis-lat/bunkai@8d05a65e07e19701534230feed634685d588e865
         with:
           project-path: .
           mode: scan
@@ -64,7 +64,7 @@ jobs:
       - name: Run Bunkai orchestrated flow
         # main with "read cpanfile as data instead of executing it" (8cfd3dc);
         # move to the 0.10.0 release SHA once it is published.
-        uses: lesis-lat/bunkai@ab1655d3a57632460f2ea097ae637f3074eeb956
+        uses: lesis-lat/bunkai@8d05a65e07e19701534230feed634685d588e865
         with:
           project-path: .
           mode: orchestrate
